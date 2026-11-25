@@ -1,0 +1,3 @@
+- insert:
+    - id: progeria-workbench-main
+      name: "@xyb-community/progeria-workbench"

@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/progeria-workbench",
+  "title": "早老症（HGPS）患儿家庭工作台",
+  "businessWidth": 0.65,
+  "targetUsers": "患儿家长（代记主体）",
+  "coreFlow": [
+    "看板看今日护理与下次复查",
+    "记录一次体重/活动耐受/护理",
+    "复诊前生成整理页"
+  ],
+  "layoutMode": "business-first",
+  "packageName": "@xyb-community/progeria-workbench",
+  "scenario": "记录体重与生长、心血管随访与活动耐受、护理与学校支持，复诊前一页整理",
+  "slug": "progeria-workbench",
+  "completion": "复诊时能说清体重与活动耐受变化、随访完成情况",
+  "description": "早老症（Hutchinson-Gilford 早老症）患儿家庭的本机优先工作台：生长发育与体重、心血管与骨关节随访、皮肤与头发护理、学校与社会支持记录"
+}
