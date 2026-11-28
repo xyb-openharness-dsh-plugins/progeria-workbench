@@ -1,25 +1,78 @@
-import Schema from '@deepseek-ai/schemastery'
-import { readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Schema from '@deepseek-ai/schemastery';
+import { Workbench, ENTRY_KINDS } from './workbench.js';
+import { createRequestHandler, API_PREFIX, API_BASE_HOSTED, DEFAULT_PUBLIC_DIR, sendJson } from './server.js';
+import { version as VERSION, displayVersion as DISPLAY_VERSION } from '../lib/version.js';
 
-export const name = 'progeria-workbench-main'
-export const inject = ['webServer', 'connection']
-export const Config = Schema.object({})
-const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+export const name = 'progeria-workbench-main';
+export const inject = ['webServer', 'connection'];
+export const Config = Schema.object({
+  root: Schema.string().description('患儿本机资料目录（由 cordis.patch.yml 注入）')
+});
 
-export function apply(ctx) {
-  if (!ctx.webServer?.register) throw new Error('Desktop webServer.register is unavailable')
-  ctx.effect(() => ctx.webServer.register({
-    kind: 'exact', path: '/api/progeria-workbench/health',
-    handler(req, res) {
-      const send = (status, body) => {
-        res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
-        res.end(JSON.stringify(body))
-      }
-      if (typeof ctx.connection?.requestRejection !== 'function') return send(503, { error: 'connection authentication capability unavailable' })
-      const rejection = ctx.connection.requestRejection(req)
-      if (rejection !== undefined) return send(rejection, { error: 'Authentication required' })
-      if (req.method !== 'GET') return send(405, { error: 'Method not allowed' })
-      send(200, { ok: true, version: manifest.version, apiVersion: 'v1', capabilities: ['health'] })
-    },
-  }), 'progeria-workbench health')
+export function uiReady() {
+  return existsSync(join(DEFAULT_PUBLIC_DIR, 'index.html'));
+}
+
+export function createHostHandler(wb) {
+  const httpHandler = createRequestHandler(wb, { version: VERSION, apiBase: API_BASE_HOSTED });
+  const services = {
+    version: VERSION,
+    displayVersion: DISPLAY_VERSION,
+    capabilities: ['bootstrap', 'health', 'write', 'data-root', 'trials', 'mineru'],
+    kinds: ENTRY_KINDS,
+    bootstrap: () => wb.bootstrap(),
+    trialMatch: (kw) => wb.trialMatch(kw),
+    listProfiles: () => wb.listProfiles(),
+    createProfile: (input) => wb.createProfile(input),
+    addEntry: (pk, kind, data) => wb.addEntry(pk, kind, data),
+    setPrivacy: (pk, kind, id, priv) => wb.setPrivacy(pk, kind, id, priv),
+    getDataDir: () => wb.getDataDir(),
+    setDataDir: (dir) => wb.setDataDir(dir),
+    exportProfile: (pk) => wb.exportProfile(pk),
+    mineruStatus: () => wb.mineruStatus(),
+    saveMineruToken: (tok) => wb.saveMineruToken(tok),
+    mineruImport: (input) => wb.mineruImport(input),
+    mineruExtractLocal: (input) => wb.mineruExtractLocal(input),
+    mineruCloudExtract: (input) => wb.mineruCloudExtract(input),
+    mineruVerify: (input) => wb.mineruVerify(input)
+  };
+  return { httpHandler, services };
+}
+
+export function apply(ctx, config = {}) {
+  const reg = (opts, label) => (typeof ctx.effect === 'function' ? ctx.effect(() => ctx.webServer.register(opts), label) : ctx.webServer.register(opts));
+  const healthPath = `${API_BASE_HOSTED}/health`;
+  reg({
+    kind: 'exact',
+    path: healthPath,
+    handler: (req, res) => {
+      const rej = ctx.connection?.requestRejection?.(req);
+      if (rej) { sendJson(res, rej.status || 403, rej); return; }
+      sendJson(res, 200, {
+        ok: true,
+        version: VERSION,
+        apiVersion: 'v1',
+        capabilities: ['health', 'write'],
+        rootConfigured: Boolean(config?.root)
+      });
+    }
+  }, 'progeria health');
+
+  if (!config?.root || !String(config.root).trim()) {
+    reg({
+      kind: 'prefix',
+      path: API_BASE_HOSTED,
+      handler: (_req, res) => sendJson(res, 503, { error: 'root 未配置', detail: '请配置 cordis.patch.yml config.root' })
+    }, 'progeria unconfigured');
+    return;
+  }
+
+  const wb = new Workbench({ root: config.root });
+  const { httpHandler } = createHostHandler(wb);
+  reg({ kind: 'prefix', path: API_BASE_HOSTED, label: 'progeria routes', handler: httpHandler }, 'progeria routes');
+  reg({ kind: 'prefix', path: '/' + API_PREFIX, label: 'progeria ui', handler: httpHandler }, 'progeria ui');
+  if (typeof ctx.effect === 'function') ctx.effect(() => () => wb.close(), 'progeria store close');
+  else ctx.on?.('dispose', () => wb.close());
 }

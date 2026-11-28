@@ -1,3 +1,5 @@
 - insert:
     - id: progeria-workbench-main
       name: "@xyb-community/progeria-workbench"
+config:
+  root: !!js dshHomePath('progeria')

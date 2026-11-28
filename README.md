@@ -1,8 +1,8 @@
-# 早老症（HGPS）患儿家庭工作台
+# 小早老宝（ProgeriaPal）· 早老症（HGPS）患儿家庭工作台
 
-早老症（Hutchinson-Gilford 早老症）患儿家庭的本机优先工作台：生长发育与体重、心血管与骨关节随访、皮肤与头发护理、学校与社会支持记录
+罕见病 #41 早老症（Hutchinson-Gilford Progeria Syndrome, HGPS · Issue #146）患儿家庭的本机优先工作台：覆盖 *LMNA* 客观建档、生长与 BSA 剂量锚点、早发心脑血管僵硬度（cfPWV/cIMT）与血压监测、双安全红线（早发心脑血管急症与困难气道 + 洛那法尼 BSA 剂量与 CYP3A 避让）、4 条治疗泳道一图秀、校园便利支持与临床试验展示层粗筛。
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+完整医学与工程规范见 [docs/g1-medical-spec.md](docs/g1-medical-spec.md)，开发与验证入口见 [SKILL.md](SKILL.md) 与 [plugin.json](plugin.json)。
 
 ## 疾病概要
 

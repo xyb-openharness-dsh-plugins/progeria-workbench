@@ -1,7 +1,7 @@
 {
   "name": "@xyb-community/progeria-workbench",
   "version": "0.1.0",
-  "description": "早老症（Hutchinson-Gilford 早老症）患儿家庭的本机优先工作台：生长发育与体重、心血管与骨关节随访、皮肤与头发护理、学校与社会支持记录",
+  "description": "罕见病 #41 早老症（HGPS · 小早老宝 ProgeriaPal）患儿家庭本机优先工作台：LMNA 基因建档、早发心脑血管急症与困难气道红线、洛那法尼 BSA 剂量与 CYP3A 避让红线、8 项指标与 4 条治疗泳道一图秀及临床研究粗筛",
   "private": true,
   "type": "module",
   "main": "./dsh/index.js",
@@ -14,13 +14,18 @@
   "files": [
     "dsh",
     "lib",
+    "public",
+    "schema",
+    "research",
     "assets",
     "cordis.patch.yml",
     "README.md",
-    "NOTICE.md"
+    "NOTICE.md",
+    "SKILL.md",
+    "plugin.json"
   ],
   "scripts": {
-    "check": "node --check dsh/index.js && node --check lib/client.js && node scripts/check-workbench-package.mjs . && node scripts/check-host-contract.mjs && node scripts/smoke-activate.mjs && node scripts/check-probe-coverage.mjs && node scripts/check-version-literal.mjs && node scripts/check-static-refs.mjs && node scripts/check-choice-limit.mjs && node scripts/check-assertion-strength.mjs && node scripts/check-derivative-leftovers.mjs . && node scripts/check-trial-snapshot.mjs . --if-present && node scripts/check-primer-links.mjs && node scripts/check-agent-pane-contract.mjs . && node scripts/check-data-dir.mjs . && node scripts/check-trial-chain.mjs . && node scripts/check-trial-matching.mjs . && node scripts/check-patient-create.mjs . && node scripts/check-schema-words.mjs . && node scripts/check-placeholder-free.mjs . && node scripts/check-wording.mjs . && node scripts/check-ui-parity.mjs && node scripts/check-route-prefix.mjs",
+    "check": "node scripts/check-frontend-syntax.mjs . && node scripts/check-css-classes.mjs . && node --check dsh/index.js && node --check lib/client.js && node scripts/check-workbench-package.mjs . && node scripts/check-host-contract.mjs && node scripts/smoke-activate.mjs && node scripts/check-probe-coverage.mjs && node scripts/check-version-literal.mjs && node scripts/check-static-refs.mjs && node scripts/check-choice-limit.mjs && node scripts/check-assertion-strength.mjs && node scripts/check-derivative-leftovers.mjs . && node scripts/check-trial-snapshot.mjs . && node scripts/check-primer-links.mjs && node scripts/check-agent-pane-contract.mjs . && node scripts/check-data-dir.mjs . && node scripts/check-trial-chain.mjs . && node scripts/check-trial-matching.mjs . && node scripts/check-patient-create.mjs . && node scripts/check-schema-words.mjs . && node scripts/check-placeholder-free.mjs . && node scripts/check-wording.mjs . && node scripts/check-ui-parity.mjs && node scripts/check-route-prefix.mjs && node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.mjs",
     "check:version-literal": "node scripts/check-version-literal.mjs",
     "check:host": "node scripts/check-host-contract.mjs",
     "check:static-refs": "node scripts/check-static-refs.mjs",
@@ -29,6 +34,7 @@
     "check:primer-links:http": "node scripts/check-primer-links.mjs --http",
     "smoke:activate": "node scripts/smoke-activate.mjs",
     "verify:desktop": "node scripts/verify-desktop-load.mjs",
+    "verify:m2": "node scripts/verify-m2.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.mjs",
     "build:public": "node scripts/migrate-public.mjs",
     "build:version": "node scripts/build-version.mjs",

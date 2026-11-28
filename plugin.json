@@ -1,0 +1,34 @@
+{
+  "id": "progeria-workbench-main",
+  "name": "@xyb-community/progeria-workbench",
+  "version": "0.1.0",
+  "displayName": "小早老宝（ProgeriaPal）· 早老症（HGPS）患儿家庭工作台",
+  "slug": "progeria",
+  "diseaseCode": "RD-041",
+  "description": "罕见病 #41 早老症（HGPS）患儿家庭本机优先工作台：LMNA 客观建档、早发心脑血管急症与困难气道红线、洛那法尼 BSA 剂量与 CYP3A 避让红线、8 项指标与 4 条治疗泳道一图秀",
+  "entry": {
+    "server": "./dsh/index.js",
+    "client": "./lib/client.js",
+    "patch": "./cordis.patch.yml",
+    "ui": "/progeria/",
+    "apiBase": "/api/progeria"
+  },
+  "layout": {
+    "customFrame": true,
+    "businessSide": "left",
+    "businessWidth": 0.65
+  },
+  "capabilities": [
+    "bootstrap",
+    "health",
+    "write",
+    "data-root",
+    "trials",
+    "mineru"
+  ],
+  "safetyRedLines": [
+    "早发动脉粥样硬化心脑血管急症（胸痛、偏侧肢体无力、言语含糊、晕厥或突发剧烈头痛须即刻急诊排查卒中/心梗，日常充分水化防低血容量脑缺血）与小下颌/颈部僵硬极高危困难气道铁律（避免非必要全麻，确需全麻须由资深儿科麻醉团队备齐纤维支气管镜）",
+    "洛那法尼（Lonafarnib / Zokinvy）严格按体表面积 BSA 精确核对剂量、监测肝肾毒性与胃肠道反应，严禁联用强/中效 CYP3A 抑制剂（克拉霉素、唑类、西柚汁）或诱导剂（利福平、圣约翰草）"
+  ],
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/progeria-workbench"
+}
